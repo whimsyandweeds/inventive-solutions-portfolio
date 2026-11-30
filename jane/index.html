@@ -282,8 +282,10 @@ footer p{max-width:820px}
 <section class="room-cta" aria-labelledby="room-h">
   <details class="room-expand">
     <summary>
-      <p class="room-kicker">Sanctuary Rooms</p>
-      <h2 id="room-h">Have a spare room and a big heart?</h2>
+      <div class="room-title-wrap">
+        <p class="room-kicker">Sanctuary Rooms</p>
+        <h2 id="room-h">Have a spare room and a big heart?</h2>
+      </div>
       <span class="room-chev" aria-hidden="true">›</span>
     </summary>
     <p>If you've rebuilt your life and have extra space, you could help another woman start rebuilding hers. Even a short stay can change everything.</p>
@@ -336,11 +338,12 @@ footer p{max-width:820px}
 .room-how li{margin:0 0 8px}
 
 .room-expand{margin:0}
-.room-expand summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:0}
+.room-expand summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0}
 .room-expand summary::-webkit-details-marker{display:none}
-.room-expand summary .room-kicker{margin:0 0 4px}
-.room-expand summary h2{margin:0;flex:1}
-.room-chev{font-size:1.6rem;color:var(--plum);transition:transform .2s;margin-top:4px;flex-shrink:0}
+.room-expand summary .room-title-wrap{flex:1;display:flex;flex-direction:column;gap:2px}
+.room-expand summary .room-kicker{margin:0}
+.room-expand summary h2{margin:0;font-size:1.45rem;line-height:1.2}
+.room-chev{font-size:1.6rem;color:var(--plum);transition:transform .2s;flex-shrink:0}
 .room-expand[open] .room-chev{transform:rotate(90deg)}
 .room-expand > p{margin-top:12px}
 </style>
