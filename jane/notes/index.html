@@ -41,9 +41,11 @@ form{margin-top:18px;display:flex;flex-direction:column;gap:12px}
 .choice{display:flex;align-items:center;gap:12px;background:var(--input-bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;font-size:.95rem}
 .choice:has(input:checked){border-color:var(--plum);background:var(--plum-bg)}
 .choice input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--plum)}
-input[type=text],input[type=number],textarea{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
+input[type=text],input[type=email],input[type=number],textarea{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
 textarea{min-height:88px;resize:vertical}
 input:focus-visible,textarea:focus-visible,.choice:focus-within{outline:3px solid var(--focus);outline-offset:1px}
+.how{background:var(--plum-bg)}
+.more[hidden]{display:none}
 .req{color:var(--plum);font-weight:700;font-size:.8rem}
 .honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #sendBtn{background:var(--plum);color:var(--bg);border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;font-size:1rem;min-height:48px;cursor:pointer;width:100%}
@@ -70,7 +72,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-si
     <p>National DV Hotline: <a href="tel:18007997233">1-800-799-7233</a>, or text START to 88788</p>
     <p>Emergency: <a href="tel:911">911</a></p>
   </section>
-  <p class="tip">If you can, use a phone or computer he can't check. We only need a safe way to reach you. Everything else is optional.</p>
+  <p class="tip">If you can, use a phone or computer he can't check. We only need a safe email. Everything else is optional.</p>
 
   <form id="placeForm" onsubmit="return false" autocomplete="off">
     <input type="hidden" name="_subject" value="Jane: Safe place request">
@@ -94,28 +96,24 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-si
     <fieldset class="q"><legend>Who's coming with you?</legend>
       <div class="choices">
         <label class="choice"><input type="radio" name="Who" value="Just me"> Just me</label>
-        <label class="choice"><input type="radio" name="Who" value="Me and my kids"> Me and my kids</label>
+        <label class="choice"><input type="radio" name="Who" value="Me and my kids" id="kidsYes"> Me and my kids</label>
       </div>
-      <input name="How many kids" type="number" min="1" max="15" inputmode="numeric" placeholder="How many kids?" aria-label="How many kids">
-      <div class="choices"><label class="choice"><input type="checkbox" name="Pets" value="Yes, pets too"> Pets too</label></div>
+      <div class="more" id="kidsMore" hidden>
+        <input name="How many kids" type="number" min="1" max="15" inputmode="numeric" placeholder="How many kids?" aria-label="How many kids">
+        <input name="Kids ages" type="text" placeholder="Their ages (example: 3, 7, 12)" aria-label="Their ages">
+      </div>
+      <div class="choices"><label class="choice"><input type="checkbox" name="Pets" value="Yes, pets too" id="petsYes"> Pets too</label></div>
+      <div class="more" id="petsMore" hidden>
+        <input name="Pets type and how many" type="text" placeholder="What kind and how many? (example: 1 dog, 2 cats)" aria-label="What kind of pets and how many">
+      </div>
     </fieldset>
 
-    <div class="q"><label class="lbl" for="pReach">A safe way to reach you <span class="req">(needed)</span></label>
-      <p class="hint">An email or number he can't see.</p>
-      <input id="pReach" name="Safe way to reach" type="text" required></div>
+    <div class="q how"><p class="lbl">How we'll reach you</p>
+      <p class="hint">By email only, never a phone call. Our email won't say who we are or what it's about. It just invites you to a private, secure message where we can talk safely.</p></div>
 
-    <div class="q"><label class="lbl" for="pTimes">Best times to reach you</label>
-      <input id="pTimes" name="Best times" type="text"></div>
-
-    <fieldset class="q"><legend>Is it okay to leave a message?</legend>
-      <div class="choices">
-        <label class="choice"><input type="radio" name="Okay to leave a message" value="Yes"> Yes</label>
-        <label class="choice"><input type="radio" name="Okay to leave a message" value="No"> No</label>
-      </div></fieldset>
-
-    <div class="q"><label class="lbl" for="pCover">If someone else answers, what should we say?</label>
-      <p class="hint">Example: "I'm calling about your order"</p>
-      <input id="pCover" name="If someone else answers, say" type="text"></div>
+    <div class="q"><label class="lbl" for="pReach">A safe email to reach you <span class="req">(needed)</span></label>
+      <p class="hint">Use one he can't see. If you don't have one, you can make a free new email first.</p>
+      <input id="pReach" name="Safe email" type="email" inputmode="email" autocomplete="off" required></div>
 
     <div class="q"><label class="lbl" for="pMore">Anything else you want us to know</label>
       <textarea id="pMore" name="Anything else"></textarea></div>
@@ -125,23 +123,31 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-si
 
   <div class="success" id="placeSuccess" role="status">
     <h2>We got your message 💜</h2>
-    <p>You're not alone in this. We'll reach out the safe way you told us. If anything changes or you're in danger, call SafeNest or 911.</p>
+    <p>You're not alone in this. We'll email you privately at the address you gave us. If anything changes or you're in danger, call SafeNest or 911.</p>
   </div>
 
   <footer>SafeNest 702-646-4981 (call or text, 24/7) · National DV Hotline 1-800-799-7233 · Emergency 911</footer>
 </div>
 <script>
+function syncMore(){
+  var k=document.getElementById("kidsYes").checked, p=document.getElementById("petsYes").checked;
+  var km=document.getElementById("kidsMore"), pm=document.getElementById("petsMore");
+  km.hidden=!k; pm.hidden=!p;
+  if(!k) km.querySelectorAll("input").forEach(function(i){i.value="";});
+  if(!p) pm.querySelectorAll("input").forEach(function(i){i.value="";});
+}
+document.querySelectorAll('input[name="Who"],#petsYes').forEach(function(i){ i.addEventListener("change", syncMore); });
 function exitNow(){ window.location.replace("https://www.google.com"); }
 document.getElementById("exitBtn").addEventListener("click", function(e){ e.preventDefault(); exitNow(); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape") exitNow(); });
 document.getElementById("sendBtn").addEventListener("click", async function(){
   var btn=this, form=document.getElementById("placeForm"), ok=document.getElementById("placeSuccess");
   var reach=document.getElementById("pReach");
-  if(!reach.value.trim()){ reach.focus(); reach.reportValidity&&reach.reportValidity(); return; }
+  if(!reach.value.trim()||!reach.checkValidity()){ reach.focus(); reach.reportValidity&&reach.reportValidity(); return; }
   btn.textContent="Sending…"; btn.disabled=true;
   var controller=new AbortController(); var t=setTimeout(function(){controller.abort();},8000);
   await fetch("https://formsubmit.co/whimsyandweeds@gmail.com",{method:"POST",body:new FormData(form),signal:controller.signal,headers:{"Accept":"application/json"}}).catch(function(){});
-  clearTimeout(t); form.reset(); form.style.display="none"; ok.style.display="block";
+  clearTimeout(t); form.reset(); syncMore(); form.style.display="none"; ok.style.display="block";
   ok.scrollIntoView({behavior:"smooth",block:"center"});
 });
 </script>
