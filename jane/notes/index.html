@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="origin">
+<link rel="icon" href="data:,">
+<title>Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--ink:#1C2420;--muted:#5B665F;--line:#D8D0C2;--plum:#6B3E75;--plum-bg:#F1E6F3;--danger:#8F1F1F;--danger-bg:#F9E3E3;--input-bg:#FFFEFB;--focus:#8A6D1B}
+@media (prefers-color-scheme: dark){:root{--bg:#121614;--surface:#1C2320;--ink:#EDE8DC;--muted:#AEB8AF;--line:#3A443D;--plum:#D9B2E2;--plum-bg:#352539;--danger:#F4AAAA;--danger-bg:#422323;--input-bg:#171D1A;--focus:#E2CB72}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5;font-size:16px;overflow-x:hidden}
+h1,h2{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--plum)}
+.exitbar{position:sticky;top:0;z-index:100;background:#1C2420;color:#F6F2EC;padding:8px 0;border-bottom:1px solid #3A443D}
+.exitbar-inner{max-width:680px;margin:0 auto;padding:0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.exitbar p{font-size:.82rem;margin:0}
+.exitbtn{background:#C0392B;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.95rem;min-height:44px;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 56px}
+.hero{padding:22px 0 2px}
+.hero h1{font-size:clamp(1.75rem,6vw,2.2rem)}
+.lede{font-size:.98rem;margin:10px 0 0}
+.urgent{background:var(--danger-bg);border:1px solid var(--line);border-left:5px solid var(--danger);border-radius:14px;padding:14px 16px;margin:16px 0 0}
+.urgent h2{font-family:"DM Sans",sans-serif;font-size:.95rem;color:var(--danger);margin:0 0 6px}
+.urgent p{margin:0 0 4px;font-size:.92rem}
+.urgent a{color:inherit;font-weight:700}
+.tip{color:var(--muted);font-size:.9rem;margin:14px 2px 0}
+form{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;min-width:0}
+.q legend,.q .lbl{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;font-size:.98rem;line-height:1.35;display:block;padding:0;margin:0 0 2px}
+.q legend{float:left;width:100%}
+.q legend + *{clear:both}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+.choices{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.choice{display:flex;align-items:center;gap:12px;background:var(--input-bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;font-size:.95rem}
+.choice:has(input:checked){border-color:var(--plum);background:var(--plum-bg)}
+.choice input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--plum)}
+input[type=text],input[type=number],textarea{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);color:var(--ink);font:inherit;font-size:16px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.choice:focus-within{outline:3px solid var(--focus);outline-offset:1px}
+.req{color:var(--plum);font-weight:700;font-size:.8rem}
+.honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#sendBtn{background:var(--plum);color:var(--bg);border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;font-size:1rem;min-height:48px;cursor:pointer;width:100%}
+#sendBtn:disabled{opacity:.65}
+.success{display:none;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--plum);border-radius:16px;padding:24px 20px;margin-top:24px}
+.success h2{font-size:1.5rem;margin-bottom:8px}
+.success p{margin:0}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:.88rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="exitbar"><div class="exitbar-inner">
+  <p>Need to leave fast? Tap Quick Exit or press Esc.</p>
+  <a class="exitbtn" href="https://www.google.com" id="exitBtn">✕ Quick Exit</a>
+</div></div>
+<div class="wrap">
+  <header class="hero">
+    <h1>A safe place to land</h1>
+    <p class="lede">We're building a network of survivors with spare rooms, women who've been where you are. We're just getting started, so we can't promise a room yet. But we read every message, and we'll reach out as soon as we can.</p>
+  </header>
+  <section class="urgent" aria-labelledby="urgent-h">
+    <h2 id="urgent-h">If you're in danger right now, don't wait on us:</h2>
+    <p>SafeNest (Las Vegas area): <a href="tel:7026464981">702-646-4981</a>, call or text, 24/7</p>
+    <p>National DV Hotline: <a href="tel:18007997233">1-800-799-7233</a>, or text START to 88788</p>
+    <p>Emergency: <a href="tel:911">911</a></p>
+  </section>
+  <p class="tip">If you can, use a phone or computer he can't check. We only need a safe way to reach you. Everything else is optional.</p>
+
+  <form id="placeForm" onsubmit="return false" autocomplete="off">
+    <input type="hidden" name="_subject" value="Jane: Safe place request">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <div class="honey" aria-hidden="true"><input type="text" name="_honey" tabindex="-1"></div>
+
+    <div class="q"><label class="lbl" for="pName">First name or nickname</label>
+      <input id="pName" name="Name or nickname" type="text"></div>
+
+    <div class="q"><label class="lbl" for="pCity">City and state</label>
+      <input id="pCity" name="City and state" type="text"></div>
+
+    <fieldset class="q"><legend>When do you need a place?</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="When" value="Right away"> Right away</label>
+        <label class="choice"><input type="radio" name="When" value="In the next few weeks"> In the next few weeks</label>
+        <label class="choice"><input type="radio" name="When" value="Planning ahead"> Planning ahead</label>
+      </div></fieldset>
+
+    <fieldset class="q"><legend>Who's coming with you?</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="Who" value="Just me"> Just me</label>
+        <label class="choice"><input type="radio" name="Who" value="Me and my kids"> Me and my kids</label>
+      </div>
+      <input name="How many kids" type="number" min="1" max="15" inputmode="numeric" placeholder="How many kids?" aria-label="How many kids">
+      <div class="choices"><label class="choice"><input type="checkbox" name="Pets" value="Yes, pets too"> Pets too</label></div>
+    </fieldset>
+
+    <div class="q"><label class="lbl" for="pReach">A safe way to reach you <span class="req">(needed)</span></label>
+      <p class="hint">An email or number he can't see.</p>
+      <input id="pReach" name="Safe way to reach" type="text" required></div>
+
+    <div class="q"><label class="lbl" for="pTimes">Best times to reach you</label>
+      <input id="pTimes" name="Best times" type="text"></div>
+
+    <fieldset class="q"><legend>Is it okay to leave a message?</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="Okay to leave a message" value="Yes"> Yes</label>
+        <label class="choice"><input type="radio" name="Okay to leave a message" value="No"> No</label>
+      </div></fieldset>
+
+    <div class="q"><label class="lbl" for="pCover">If someone else answers, what should we say?</label>
+      <p class="hint">Example: "I'm calling about your order"</p>
+      <input id="pCover" name="If someone else answers, say" type="text"></div>
+
+    <div class="q"><label class="lbl" for="pMore">Anything else you want us to know</label>
+      <textarea id="pMore" name="Anything else"></textarea></div>
+
+    <button type="button" id="sendBtn">Send privately 💜</button>
+  </form>
+
+  <div class="success" id="placeSuccess" role="status">
+    <h2>We got your message 💜</h2>
+    <p>You're not alone in this. We'll reach out the safe way you told us. If anything changes or you're in danger, call SafeNest or 911.</p>
+  </div>
+
+  <footer>SafeNest 702-646-4981 (call or text, 24/7) · National DV Hotline 1-800-799-7233 · Emergency 911</footer>
+</div>
+<script>
+function exitNow(){ window.location.replace("https://www.google.com"); }
+document.getElementById("exitBtn").addEventListener("click", function(e){ e.preventDefault(); exitNow(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") exitNow(); });
+document.getElementById("sendBtn").addEventListener("click", async function(){
+  var btn=this, form=document.getElementById("placeForm"), ok=document.getElementById("placeSuccess");
+  var reach=document.getElementById("pReach");
+  if(!reach.value.trim()){ reach.focus(); reach.reportValidity&&reach.reportValidity(); return; }
+  btn.textContent="Sending…"; btn.disabled=true;
+  var controller=new AbortController(); var t=setTimeout(function(){controller.abort();},8000);
+  await fetch("https://formsubmit.co/whimsyandweeds@gmail.com",{method:"POST",body:new FormData(form),signal:controller.signal,headers:{"Accept":"application/json"}}).catch(function(){});
+  clearTimeout(t); form.reset(); form.style.display="none"; ok.style.display="block";
+  ok.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
+</body>
+</html>
