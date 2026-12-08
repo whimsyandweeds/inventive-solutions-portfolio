@@ -149,7 +149,7 @@ document.getElementById("sendBtn").addEventListener("click", async function(){
   if(!reach.value.trim()||!reach.checkValidity()){ reach.focus(); reach.reportValidity&&reach.reportValidity(); return; }
   btn.textContent="Sending…"; btn.disabled=true;
   var controller=new AbortController(); var t=setTimeout(function(){controller.abort();},8000);
-  await fetch("https://formsubmit.co/whimsyandweeds@gmail.com",{method:"POST",body:new FormData(form),signal:controller.signal,headers:{"Accept":"application/json"}}).catch(function(){});
+  await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com",{method:"POST",body:new FormData(form),signal:controller.signal,headers:{"Accept":"application/json"}}).catch(function(){});
   clearTimeout(t); form.reset(); syncMore(); form.style.display="none"; ok.style.display="block";
   ok.scrollIntoView({behavior:"smooth",block:"center"});
 });
