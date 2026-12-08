@@ -379,7 +379,7 @@ document.getElementById("roomBtn").addEventListener("click", async function(){
   for (var i=0;i<req.length;i++){ var el=document.getElementById(req[i]); if(!el.value.trim()){ el.focus(); el.reportValidity&&el.reportValidity(); return; } }
   var orig=btn.textContent; btn.textContent="Sending…"; btn.disabled=true; ok.style.display="none";
   var controller=new AbortController(); var t=setTimeout(function(){controller.abort();},8000);
-  await fetch("https://formsubmit.co/whimsyandweeds@gmail.com",{method:"POST",body:new FormData(form),signal:controller.signal,headers:{"Accept":"application/json"}}).catch(function(){});
+  await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com",{method:"POST",body:new FormData(form),signal:controller.signal,headers:{"Accept":"application/json"}}).catch(function(){});
   clearTimeout(t); ok.style.display="block"; form.reset(); btn.textContent="Sent ✓"; btn.disabled=false;
 });
 </script>
@@ -603,7 +603,7 @@ document.getElementById("submitBtn").addEventListener("click", async function(){
     // Fire and forget to regular endpoint (AJAX endpoint was hanging)
     var controller = new AbortController();
     var timeout = setTimeout(function(){ controller.abort(); }, 8000);
-    var res = await fetch("https://formsubmit.co/whimsyandweeds@gmail.com", {
+    var res = await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
       method: "POST",
       body: data,
       signal: controller.signal,
@@ -635,7 +635,7 @@ document.getElementById("newsBtn").addEventListener("click", async function(){
     fd.append("_subject", "Jane newsletter sign-up");
     var controller = new AbortController();
     var timeout = setTimeout(function(){ controller.abort(); }, 8000);
-    await fetch("https://formsubmit.co/whimsyandweeds@gmail.com", {
+    await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
       method: "POST",
       body: fd,
       signal: controller.signal
@@ -699,7 +699,7 @@ document.getElementById("newsBtn").addEventListener("click", async function(){
       fd.append("_subject", "Message for Tonya — Jane directory");
       fd.append("message", text);
       fd.append("type", "chat");
-      var res = await fetch("https://formsubmit.co/whimsyandweeds@gmail.com", {
+      var res = await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
         method: "POST",
         body: fd,
         headers: { "Accept": "application/json" }
