@@ -165,7 +165,6 @@ if(sessionStorage.getItem("pipe-door")==="1") openBoard();
 function tryDoor(){
   var code=(document.getElementById("door-code").value||"").trim();
   var key=code.toLowerCase();
-  if(code==="Yomama369"){ sessionStorage.setItem("pipe-door","1"); openBoard(); return true; }
   if(key==="docket"){ sessionStorage.removeItem("pipe-door"); location.href="door/?open=1"; return true; }
   if(key==="collab"){ sessionStorage.removeItem("pipe-door"); location.href="collab/"; return true; }
   if(key==="vendor"){ sessionStorage.removeItem("pipe-door"); location.href="vendor/"; return true; }
