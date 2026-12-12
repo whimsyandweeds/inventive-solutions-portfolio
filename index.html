@@ -165,7 +165,6 @@ if(sessionStorage.getItem("pipe-door")==="1") openBoard();
 function tryDoor(){
   var code=(document.getElementById("door-code").value||"").trim();
   var key=code.toLowerCase();
-  if(key==="docket"){ sessionStorage.removeItem("pipe-door"); location.href="door/?open=1"; return true; }
   if(key==="collab"){ sessionStorage.removeItem("pipe-door"); location.href="collab/"; return true; }
   if(key==="vendor"){ sessionStorage.removeItem("pipe-door"); location.href="vendor/"; return true; }
   if(key==="smbiz"){ sessionStorage.removeItem("pipe-door"); location.href="opsblocklaunch/"; return true; }
@@ -173,9 +172,6 @@ function tryDoor(){
   if(key==="invent"){ sessionStorage.removeItem("pipe-door"); location.href="invent/"; return true; }
   if(key==="jane"){ sessionStorage.removeItem("pipe-door"); location.href="jane/"; return true; }
   if(key==="ads"){ sessionStorage.removeItem("pipe-door"); location.href="ads/"; return true; }
-  if(key==="sales"){ sessionStorage.removeItem("pipe-door"); location.href="sales/"; return true; }
-  if(key==="inbox"){ sessionStorage.removeItem("pipe-door"); location.href="inbox/"; return true; }
-  if(key==="charity"){ sessionStorage.removeItem("pipe-door"); location.href="charity/"; return true; }
   return false;
 }
 document.getElementById("door-form").addEventListener("submit", function(e){
