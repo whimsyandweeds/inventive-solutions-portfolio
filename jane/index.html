@@ -445,6 +445,32 @@ document.getElementById("roomBtn").addEventListener("click", async function(){
 .dr-card h3{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;margin:0 0 8px;color:#3E1425;position:relative}
 .dr-card p{font-size:15px;line-height:1.5;margin:0 0 14px;color:#5E2A3F;max-width:430px;position:relative}
 .dr-inside{position:relative}
+
+/* Force light appearance inside pink directory card in all modes */
+.dr-card .dir-toggle{display:block;width:100%;text-align:center;background:#C2185B;color:#FFFFFF;border:0;border-radius:12px;padding:14px 16px;min-height:48px;font-size:1.05rem;cursor:pointer;font-weight:600}
+.dr-card .dir-toggle:hover,.dr-card .dir-toggle:focus{opacity:.9;outline:3px solid #C2185B;outline-offset:2px}
+.dr-card .dir-body{display:none;margin-top:14px}
+.dr-card .dir-body.open{display:block}
+.dr-card .controls{background:rgba(255,255,255,.7);border:1px solid #F1C2D3;border-radius:14px;padding:12px;margin:14px 0}
+.dr-card .flabel{color:#C2185B;font-weight:700;letter-spacing:.08em;font-size:.76rem;text-transform:uppercase}
+.dr-card .search input,.dr-card select{background:#FFFFFF;color:#3E1425;border:1px solid #F1C2D3;border-radius:10px;padding:10px 12px}
+.dr-card .search input::placeholder{color:#8A4A63}
+.dr-card .pill{background:#FFFFFF;color:#3E1425;border:1px solid #F1C2D3}
+.dr-card .pill[aria-pressed="true"]{background:#C2185B;color:#FFFFFF;border-color:#C2185B}
+.dr-card .card{background:#FFFFFF;color:#3E1425;border:1px solid #F1C2D3;border-radius:12px;margin:10px 0;padding:12px}
+.dr-card .legend{color:#5E2A3F}
+.dr-card .count{color:#5E2A3F}
+@media (prefers-color-scheme: dark){
+  .dr-card .controls{background:rgba(255,255,255,.7);border-color:#F1C2D3}
+  .dr-card .flabel{color:#C2185B}
+  .dr-card .search input,.dr-card select{background:#FFFFFF;color:#3E1425;border-color:#F1C2D3}
+  .dr-card .search input::placeholder{color:#8A4A63}
+  .dr-card .pill{background:#FFFFFF;color:#3E1425;border-color:#F1C2D3}
+  .dr-card .pill[aria-pressed="true"]{background:#C2185B;color:#FFFFFF;border-color:#C2185B}
+  .dr-card .card{background:#FFFFFF;color:#3E1425;border-color:#F1C2D3}
+  .dr-card .legend,.dr-card .count{color:#5E2A3F}
+  .dr-card .dir-toggle{background:#C2185B;color:#FFFFFF}
+}
 </style>
 <div class="dr-card">
 <svg class="dr-ic" viewBox="0 0 100 100" fill="#C2185B" aria-hidden="true"><path d="M50 18 C40 34 40 54 50 70 C60 54 60 34 50 18 Z"/><path d="M50 70 C36 64 24 50 22 34 C36 38 46 52 50 70 Z"/><path d="M50 70 C64 64 76 50 78 34 C64 38 54 52 50 70 Z"/><path d="M50 72 C34 72 18 64 8 52 C24 50 40 58 50 72 Z"/><path d="M50 72 C66 72 82 64 92 52 C76 50 60 58 50 72 Z"/><rect x="14" y="78" width="72" height="5" rx="2.5"/></svg>
@@ -453,6 +479,8 @@ document.getElementById("roomBtn").addEventListener("click", async function(){
 <h3>Survivor-led sites and projects</h3>
 <p>Search, sort, or tap a category. Each card shows what kind of link it is and what to expect when you get there.</p>
 <div class="dr-inside" style="position:relative">
+<button type="button" class="dir-toggle" id="dirToggle" aria-expanded="false" aria-controls="dirBody">Show the directory</button>
+<div class="dir-body" id="dirBody">
 <div class="controls">
       <p class="flabel">Search & sort</p>
       <div class="controls-row">
@@ -474,6 +502,7 @@ document.getElementById("roomBtn").addEventListener("click", async function(){
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>No resources match that. Try a different word, or turn off a filter.</div>
     <p class="legend">Tags were checked against each site in November 2026. A missing tag means it wasn't confirmed — not that the site doesn't have it.</p>
+</div>
 </div>
 </div>
 
