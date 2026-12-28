@@ -9,9 +9,10 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#07080b;color:#f4f1ea;font-family:Inter,sans-serif}
-#gallery{min-height:100vh;position:relative;background:#07080b url("../door-poster.jpg") center/cover no-repeat;overflow:auto}
+#gallery{min-height:100vh;position:relative;background:#07080b;overflow:auto}
 #gallery-line{text-align:center;color:rgba(244,241,234,.28);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;margin:0 0 18px;text-shadow:0 1px 0 rgba(255,255,255,.04),0 -1px 0 rgba(0,0,0,.4)}
-#wall{display:flex;flex-direction:column;gap:12px;align-items:center;padding:80px 20px 40px}
+#wall{display:flex;flex-direction:column;gap:12px;align-items:center;padding:80px 20px 40px;opacity:0;transition:opacity .8s ease}
+#wall.show{opacity:1}
 .frame{display:flex;flex-direction:column;justify-content:flex-end;width:min(380px,88vw);min-height:160px;padding:14px 16px;border:6px solid #1a1814;border-radius:6px;background:rgba(12,10,8,.6) center/cover no-repeat;color:#f4f1ea;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.45);position:relative}
 .frame:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7));border-radius:2px}
 .pill{display:inline-flex;align-self:flex-end;background:rgba(12,10,8,.7);color:rgba(244,241,234,.85);border:1px solid rgba(210,210,210,.6);border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:400;letter-spacing:.04em;position:relative;z-index:2}
@@ -20,9 +21,15 @@ html,body{margin:0;background:#07080b;color:#f4f1ea;font-family:Inter,sans-serif
 .badge.signup{background:#00c853;border-color:#00c853;color:#000}
 .badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
 .frame:hover{border-color:#d2d2d2}
+#open-vid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:10;background:#07080b;opacity:1;transition:opacity .6s ease}
+#open-vid.gone{opacity:0;pointer-events:none}
+#skip{position:fixed;bottom:24px;right:20px;z-index:20;background:rgba(12,10,8,.7);color:#f4f1ea;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-size:13px;font-family:Inter,sans-serif;cursor:pointer}
+#skip:hover,#skip:focus{border-color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
+<video id="open-vid" autoplay muted playsinline poster="../door-poster.jpg"><source src="https://whimsyandweeds.com/door-open.mp4" type="video/mp4"></video>
+<button id="skip" type="button">Skip</button>
 <div id="gallery">
   <div id="wall">
     <div id="gallery-line">The work</div>
@@ -52,5 +59,28 @@ html,body{margin:0;background:#07080b;color:#f4f1ea;font-family:Inter,sans-serif
     </a>
   </div>
 </div>
+<script>
+(function(){
+  var vid = document.getElementById("open-vid");
+  var wall = document.getElementById("wall");
+  var skip = document.getElementById("skip");
+  function done(){
+    if(vid.classList.contains("gone")) return;
+    vid.classList.add("gone");
+    wall.classList.add("show");
+    skip.style.display = "none";
+    setTimeout(function(){ vid.remove(); skip.remove(); }, 700);
+  }
+  if(vid){
+    vid.addEventListener("ended", done);
+    vid.addEventListener("error", function(){ setTimeout(done, 400); });
+    // safety: if video stalls, still reveal after a while
+    setTimeout(function(){ if(!vid.classList.contains("gone") && vid.paused && vid.currentTime < 0.5) done(); }, 12000);
+  } else {
+    done();
+  }
+  skip.addEventListener("click", done);
+})();
+</script>
 </body>
 </html>
