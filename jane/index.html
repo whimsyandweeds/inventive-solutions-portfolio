@@ -195,7 +195,7 @@ footer p{max-width:820px}
 </div>
 <div class="exitbar">
   <div class="exitbar-inner">
-    <span class="label">Need to leave fast? Tap Quick Exit — or press Esc — to go straight to Google.</span>
+    <span class="label">Leave fast: Quick Exit or Esc. Plain stops the moving clouds.</span>
     <a class="exitbtn" href="https://www.google.com" id="exitBtn" aria-label="Quick exit to Google">&#10005; Quick Exit</a>
   </div>
 </div>
@@ -1148,5 +1148,23 @@ html body .ls-btn{background:rgba(255,255,255,.55)!important;border:2px solid #8
 html body .sn-btn{background:rgba(255,255,255,.55)!important;border:2px solid #B0582A!important;color:#B0582A!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 html body .sh-card .reclink{background:rgba(255,255,255,.55)!important;border:2px solid #4F7A57!important;color:#4F7A57!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 </style>
+
+<!-- Plain background button (sits next to Quick Exit) -->
+<style>
+.exitbar-inner .btns{display:flex;gap:8px;flex-shrink:0;align-items:center}
+.plain-btn{background:transparent;color:#F6F2EC;border:2px solid #9AA39D;border-radius:999px;padding:7px 13px;font:700 .85rem "DM Sans",system-ui,sans-serif;min-height:42px;white-space:nowrap;cursor:pointer}
+.plain-btn:focus-visible{outline:3px solid #E2CB72;outline-offset:2px}
+html.plain-bg .cloud-bg video{display:none!important}
+html.plain-bg .cloud-bg{background:#ECEBEF!important}
+html.plain-bg .cloud-bg::after{display:none!important}
+@media (prefers-color-scheme:dark){html.plain-bg .cloud-bg{background:#1C1C20!important}}
+</style>
+<script>
+(function(){var x=document.getElementById('exitBtn');if(!x)return;
+var w=document.createElement('div');w.className='btns';x.parentNode.insertBefore(w,x);
+var b=document.createElement('button');b.type='button';b.className='plain-btn';b.id='plainBtn';b.textContent='Plain';b.setAttribute('aria-pressed','false');
+w.appendChild(b);w.appendChild(x);var h=document.documentElement;
+b.addEventListener('click',function(){var on=!h.classList.contains('plain-bg');h.classList.toggle('plain-bg',on);b.textContent=on?'Clouds':'Plain';b.setAttribute('aria-pressed',on);});})();
+</script>
 </body>
 </html>
