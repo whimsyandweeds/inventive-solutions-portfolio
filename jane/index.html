@@ -701,7 +701,8 @@ b.addEventListener("click",function(){var o=d.classList.toggle("open");b.setAttr
 
 
 
-<section class="suggest" aria-labelledby="suggest-h">
+<section class="suggest sg-card" aria-labelledby="suggest-h">
+<svg class="sg-ic" viewBox="0 0 100 100" fill="#3F4BB8" aria-hidden="true"><path d="M50 8a30 30 0 0 0-17 54.7V72h34v-9.3A30 30 0 0 0 50 8z"/><rect x="35" y="76" width="30" height="6" rx="3"/><rect x="39" y="85" width="22" height="6" rx="3"/></svg>
     <h2 id="suggest-h">Suggest a resource</h2>
     <p class="sub">Know a survivor-led site, mutual aid, or tool that should be here? Or want to add your own? Drop it below. No account needed.</p>
     <div class="suggest-pills" id="suggestPills" role="group" aria-label="Type of suggestion">
@@ -724,7 +725,8 @@ b.addEventListener("click",function(){var o=d.classList.toggle("open");b.setAttr
     </form>
   </section>
 
-  <section class="suggest news" aria-labelledby="news-h">
+  <section class="suggest news nw-card" aria-labelledby="news-h">
+<svg class="nw-ic" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="26" width="80" height="54" rx="8" fill="#6B3FB8"/><path d="M14 30 L50 58 L86 30" fill="none" stroke="#EFE7FB" stroke-width="6"/><path d="M82 8 l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#6B3FB8"/></svg>
     <h2 id="news-h">Get updates</h2>
     <p class="sub">Want to hear when new resources are added? Leave an email and we'll let you know. No spam, and you can ask to be taken off anytime.</p>
     <form id="newsForm" onsubmit="return false">
@@ -1072,6 +1074,37 @@ html, body { background: transparent !important; }
 @media (min-width:900px){
   .dr-card:has(.dir-body.open){ max-width:1120px !important; }
 }
+
+<!-- Suggest + Get updates cards (periwinkle + lavender, faint lightbulb and envelope) -->
+<style>
+.sg-card{position:relative;overflow:hidden;box-sizing:border-box;background:#E7E9FB!important;border:1px solid #B9C0F0!important;border-top:1px solid #B9C0F0!important;border-radius:18px!important;padding:22px 20px 20px!important;color:#1C2150!important;max-width:560px;margin:24px auto!important;font-family:'DM Sans',system-ui,sans-serif}
+.sg-card *{box-sizing:border-box}
+.sg-card h2{color:#1C2150!important;font-family:Fraunces,Georgia,serif;position:relative}
+.sg-card .sub{color:#2E3466!important;position:relative}
+.sg-card .note{color:#2E3466!important;position:relative}
+.sg-card form,.sg-card .suggest-pills{position:relative}
+.sg-card textarea,.sg-card input[type="text"],.sg-card input[type="email"]{background:#FFFFFF!important;color:#1C2150!important;border:1.5px solid #B9C0F0!important}
+.sg-card ::placeholder{color:#6B6680!important}
+.sg-card .pill{background:#FFFFFF!important;color:#1C2150!important;border:1px solid #B9C0F0!important}
+.sg-card .pill[aria-pressed="true"]{background:#3F4BB8!important;color:#FFFFFF!important;border-color:#3F4BB8!important}
+.sg-card #submitBtn,.sg-card .sbtn{background:#3F4BB8!important;color:#FFFFFF!important}
+.sg-card .success{color:#3F4BB8!important}
+.nw-card{position:relative;overflow:hidden;box-sizing:border-box;background:#EFE7FB!important;border:1px solid #CDB8EE!important;border-top:1px solid #CDB8EE!important;border-radius:18px!important;padding:22px 20px 20px!important;color:#2A1C4A!important;max-width:560px;margin:24px auto!important;font-family:'DM Sans',system-ui,sans-serif}
+.nw-card *{box-sizing:border-box}
+.nw-card h2{color:#2A1C4A!important;font-family:Fraunces,Georgia,serif;position:relative}
+.nw-card .sub{color:#41306A!important;position:relative}
+.nw-card .note{color:#41306A!important;position:relative}
+.nw-card form,.nw-card .suggest-pills{position:relative}
+.nw-card textarea,.nw-card input[type="text"],.nw-card input[type="email"]{background:#FFFFFF!important;color:#2A1C4A!important;border:1.5px solid #CDB8EE!important}
+.nw-card ::placeholder{color:#6B6680!important}
+.nw-card .pill{background:#FFFFFF!important;color:#2A1C4A!important;border:1px solid #CDB8EE!important}
+.nw-card .pill[aria-pressed="true"]{background:#6B3FB8!important;color:#FFFFFF!important;border-color:#6B3FB8!important}
+.nw-card #submitBtn,.nw-card .sbtn{background:#6B3FB8!important;color:#FFFFFF!important}
+.nw-card .success{color:#6B3FB8!important}
+.sg-ic,.nw-ic{position:absolute;pointer-events:none}
+.sg-ic{right:-14px;top:-12px;width:120px;height:120px;opacity:.12;transform:rotate(12deg)}
+.nw-ic{right:-16px;bottom:-18px;width:140px;height:140px;opacity:.12;transform:rotate(-8deg)}
+</style>
 </style>
 </body>
 </html>
