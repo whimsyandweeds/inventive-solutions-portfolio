@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.png?v=ww">
+<title>The Playbook — Whimsy & Weeds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2EC; --surface:#FFFFFF; --surface2:#EFE9DF; --ink:#1C2420; --muted:#5B665F;
+  --line:#D8D0C2; --gold:#A15C00; --gold-bg:#FFF3D6; --gold-line:#EBCB85;
+  --btn:#A15C00; --btn-ink:#FFFFFF; --focus:#8A6D1B; --input-bg:#FFFEFB;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121614; --surface:#1C2320; --surface2:#262E29; --ink:#EDE8DC; --muted:#AEB8AF;
+    --line:#3A443D; --gold:#E2CB72; --gold-bg:#37321A; --gold-line:#6B5A30;
+    --btn:#E2CB72; --btn-ink:#1C2420; --focus:#E2CB72; --input-bg:#171D1A;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:17px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("playbook-chess-bg.jpg") center/cover no-repeat;opacity:.18;pointer-events:none}
+@media (prefers-color-scheme: dark){ body::before{opacity:.12} }
+
+.exitbar{position:sticky;top:0;z-index:100;background:#1C2420;color:#F6F2EC;padding:8px 0;border-bottom:1px solid #3A443D;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.exitbar-inner{max-width:760px;margin:0 auto;padding:0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.exitbar .logo{height:32px;width:auto;display:block}
+.exitbtn{background:#C0392B;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.95rem;min-height:44px;white-space:nowrap;flex-shrink:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.exitbtn:hover{background:#96281B}
+.exitbtn:focus-visible{outline:3px solid #E2CB72;outline-offset:2px}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.hero{padding:28px 0 8px;text-align:center}
+.hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(2.2rem,7vw,3.2rem);margin:0;letter-spacing:-.01em}
+.gold-line{width:80px;height:3px;background:var(--gold);margin:14px auto;border-radius:2px}
+.subtitle{font-family:"Fraunces",Georgia,serif;font-size:1.25rem;color:var(--gold);margin:0 0 14px;font-weight:600}
+.lede{font-size:1.05rem;line-height:1.6;max-width:560px;margin:0 auto;color:var(--ink)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;margin:24px auto;max-width:560px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card h2{font-family:"Fraunces",Georgia,serif;font-size:1.4rem;margin:0 0 6px;color:var(--ink)}
+.card .small{font-size:.9rem;color:var(--muted);margin:0 0 16px}
+.card ol{margin:0;padding:0 0 0 22px}
+.card li{margin:0 0 8px}
+
+.field{margin:0 0 16px}
+.field > label{display:block;font-weight:700;margin:0 0 8px;color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.95rem;cursor:pointer;font-weight:500}
+.pill[aria-pressed="true"]{background:var(--gold);color:var(--btn-ink);border-color:var(--gold)}
+.pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.other-box{display:none;margin-top:10px}
+.other-box.show{display:block}
+input[type="text"],textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--input-bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+
+.submit{display:block;width:100%;background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:1.05rem;border:0;border-radius:12px;padding:14px 16px;min-height:48px;cursor:pointer;margin-top:8px}
+.submit:hover,.submit:focus{opacity:.9;outline:3px solid var(--gold);outline-offset:2px}
+.submit:disabled{opacity:.6;cursor:default}
+
+.success{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--gold-bg);border-left:4px solid var(--gold);font-weight:600;color:var(--ink)}
+.success.show{display:block}
+.error{display:none;margin:10px 0;padding:10px 14px;border-radius:10px;background:#F9E3E3;color:#8F1F1F;font-weight:600}
+.error.show{display:block}
+.honey{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+
+.footer{text-align:center;padding:24px 16px 40px;font-size:.95rem;color:var(--muted);border-top:1px solid var(--line);margin-top:32px}
+.footer a{color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<div class="exitbar">
+  <div class="exitbar-inner">
+    <img class="logo" src="/whimsy-mark.png" alt="Whimsy & Weeds">
+    <a class="exitbtn" href="https://www.google.com" id="exitBtn" aria-label="Quick exit to Google">✕ Quick Exit</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>The Playbook</h1>
+    <div class="gold-line"></div>
+    <p class="subtitle">Same plays. Different people.</p>
+    <p class="lede">Abusers don't invent new moves. They run the same plays, over and over. Tell us which ones were run on you, and together we'll show the pattern.</p>
+  </header>
+
+  <section class="card" aria-labelledby="report-h">
+    <h2 id="report-h">♟️ Report a play</h2>
+    <p class="small">🔒 Anonymous. No names, no places.</p>
+
+    <div class="field">
+      <label>Which play did you see?</label>
+      <div class="pills" id="playsPills" role="group" aria-label="Which play did you see?">
+        <button type="button" class="pill" aria-pressed="false" data-val="Love bombing">Love bombing</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Gaslighting">Gaslighting</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Smear campaign">Smear campaign</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Playing the victim">Playing the victim</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Using the courts">Using the courts</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Using the kids">Using the kids</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Isolation">Isolation</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Money control">Money control</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="other" id="otherPlayBtn">+ A play not listed</button>
+      </div>
+      <div class="other-box" id="otherPlayBox">
+        <input type="text" id="otherPlayText" placeholder="Name the play">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Who ran it?</label>
+      <div class="pills" id="whoPills" role="group" aria-label="Who ran it?">
+        <button type="button" class="pill" aria-pressed="false" data-val="Partner / ex">Partner / ex</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Parent">Parent</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Co-parent">Co-parent</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Family">Family</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Other">Other</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Where did it show up?</label>
+      <div class="pills" id="wherePills" role="group" aria-label="Where did it show up?">
+        <button type="button" class="pill" aria-pressed="false" data-val="Home">Home</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Court">Court</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Kids">Kids</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Work">Work</button>
+        <button type="button" class="pill" aria-pressed="false" data-val="Online">Online</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="looks">What did it look like? (optional)</label>
+      <textarea id="looks" placeholder="A sentence or two. Leave out names and places."></textarea>
+    </div>
+
+    <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="error" id="formError" role="alert"></div>
+    <button type="button" class="submit" id="submitBtn">Submit my play</button>
+    <div class="success" id="success">Sent.</div>
+  </section>
+
+  <section class="card" aria-labelledby="how-h">
+    <h2 id="how-h">📊 How a play gets added</h2>
+    <ol>
+      <li>You report the plays you've seen.</li>
+      <li>We track how often each one comes up.</li>
+      <li>When enough people report the same play, it goes in the Playbook.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="full-h">
+    <h2 id="full-h">📖 The full Playbook is coming.</h2>
+  </section>
+</div>
+
+<footer class="footer">
+  In danger? Call 911. National DV Hotline: <a href="tel:18007997233">1-800-799-7233</a> · Text START to <a href="sms:88788">88788</a>
+</footer>
+
+<script>
+function exitNow(){ window.location.replace("https://www.google.com"); }
+document.getElementById("exitBtn").addEventListener("click", function(e){ e.preventDefault(); exitNow(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") exitNow(); });
+
+function setupPills(container, multi){
+  container.addEventListener("click", function(e){
+    var btn = e.target.closest(".pill");
+    if (!btn) return;
+    if (multi){
+      var on = btn.getAttribute("aria-pressed") === "true";
+      btn.setAttribute("aria-pressed", on ? "false" : "true");
+    } else {
+      container.querySelectorAll(".pill").forEach(function(p){ p.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+    }
+    if (btn.id === "otherPlayBtn"){
+      var box = document.getElementById("otherPlayBox");
+      box.classList.toggle("show", btn.getAttribute("aria-pressed") === "true");
+      if (btn.getAttribute("aria-pressed") === "true") document.getElementById("otherPlayText").focus();
+    }
+  });
+}
+setupPills(document.getElementById("playsPills"), true);
+setupPills(document.getElementById("whoPills"), false);
+setupPills(document.getElementById("wherePills"), true);
+
+function selected(container){
+  var vals = [];
+  container.querySelectorAll('.pill[aria-pressed="true"]').forEach(function(p){ vals.push(p.dataset.val); });
+  return vals;
+}
+
+document.getElementById("submitBtn").addEventListener("click", async function(){
+  var btn = this;
+  var plays = selected(document.getElementById("playsPills"));
+  var who = selected(document.getElementById("whoPills"));
+  var where = selected(document.getElementById("wherePills"));
+  var looks = document.getElementById("looks").value.trim();
+  var otherText = document.getElementById("otherPlayText").value.trim();
+  var honey = document.querySelector('input[name="_honey"]').value;
+
+  if (!plays.length && !who.length && !where.length && !looks){
+    var err = document.getElementById("formError");
+    err.textContent = "Pick at least one thing before sending.";
+    err.classList.add("show");
+    return;
+  }
+
+  var playsText = plays.map(function(v){ return v === "other" ? (otherText ? "Other: " + otherText : "Other") : v; }).join("; ");
+
+  var payload = {
+    "_subject": "Playbook: play report",
+    "_captcha": "false",
+    "_honey": honey || ""
+  };
+  if (playsText) payload["Which play did you see?"] = playsText;
+  if (who.length) payload["Who ran it?"] = who.join("; ");
+  if (where.length) payload["Where did it show up?"] = where.join("; ");
+  if (looks) payload["What did it look like?"] = looks;
+
+  btn.textContent = "Sending…";
+  btn.disabled = true;
+
+  try {
+    var fd = new FormData();
+    Object.keys(payload).forEach(function(k){ fd.append(k, payload[k]); });
+    await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
+      method: "POST",
+      body: fd,
+      headers: { "Accept": "application/json" }
+    });
+  } catch(e){}
+
+  document.getElementById("success").classList.add("show");
+  btn.textContent = "Sent ✓";
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
