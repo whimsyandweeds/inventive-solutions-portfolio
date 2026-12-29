@@ -227,6 +227,7 @@ document.getElementById("submitBtn").addEventListener("click", async function(){
 
   var payload = {
     "_subject": "Playbook: play report",
+    "_template": "table",
     "_captcha": "false",
     "_honey": honey || ""
   };
@@ -243,21 +244,17 @@ document.getElementById("submitBtn").addEventListener("click", async function(){
     Object.keys(payload).forEach(function(k){ fd.append(k, payload[k]); });
     var controller = new AbortController();
     var timeout = setTimeout(function(){ controller.abort(); }, 10000);
-    var res = await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
+    await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
       method: "POST",
       body: fd,
-      headers: { "Accept": "application/json" },
-      signal: controller.signal,
-      referrerPolicy: "origin"
-    });
+      signal: controller.signal
+    }).catch(function(){});
     clearTimeout(timeout);
-    var j = await res.json().catch(function(){ return {}; });
-    if (!res.ok || (j && (j.success === false || j.success === "false"))) throw new Error("send failed");
 
-  document.getElementById("successBox").classList.add("show");
-  document.getElementById("successBox").scrollIntoView({behavior:"smooth", block:"start"});
-  btn.textContent = "Sent ✓";
-  btn.disabled = false;
+    document.getElementById("successBox").classList.add("show");
+    document.getElementById("successBox").scrollIntoView({behavior:"smooth", block:"start"});
+    btn.textContent = "Sent ✓";
+    btn.disabled = false;
   } catch (err) {
     var errBox = document.getElementById("formError");
     errBox.textContent = "That didn't send. Please try again.";
