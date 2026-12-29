@@ -78,6 +78,11 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 
 .footer{text-align:center;padding:24px 16px 40px;font-size:.95rem;color:var(--muted);border-top:1px solid var(--line);margin-top:32px}
 .footer a{color:var(--gold);font-weight:700}
+
+.join{border:2px solid var(--gold);background:var(--gold-bg)}
+.join .kicker{font-family:"Fraunces",Georgia,serif;color:var(--gold);font-weight:700;font-size:1rem;margin:0 0 10px}
+.join input[type=email]{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--input-bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px}
+.join .note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -167,6 +172,16 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 
   <section class="card" aria-labelledby="full-h">
     <h2 id="full-h">📖 The full Playbook is coming.</h2>
+  </section>
+
+  <section class="card join" aria-labelledby="join-h">
+    <h2 id="join-h">✊ Join the movement</h2>
+    <p class="kicker">The Narc Exposure Project</p>
+    <p class="small" style="color:var(--ink)">Be the first to see new plays as they're added. Every voice makes the pattern harder to deny.</p>
+    <input type="email" id="joinEmail" placeholder="Your email" autocomplete="email">
+    <button class="submit" type="button" id="joinBtn">Count me in</button>
+    <p class="note">Only use an email no one else can see. No spam, leave anytime.</p>
+    <p class="note" id="joinOk" style="display:none;color:var(--gold);font-weight:700">You're in ✊ We'll let you know when new plays are added.</p>
   </section>
 </div>
 
@@ -262,6 +277,24 @@ document.getElementById("submitBtn").addEventListener("click", async function(){
     btn.textContent = "Submit my play";
     btn.disabled = false;
   }
+});
+
+document.getElementById("joinBtn").addEventListener("click", async function(){
+  var btn=this, em=document.getElementById("joinEmail"), ok=document.getElementById("joinOk");
+  var v=em.value.trim();
+  if(!v||!em.checkValidity()){em.focus();em.reportValidity&&em.reportValidity();return;}
+  btn.textContent="Sending…"; btn.disabled=true;
+  var fd=new FormData();
+  fd.append("email",v);
+  fd.append("type","joined the movement");
+  fd.append("_subject","Playbook: joined the movement");
+  fd.append("_template","table");
+  fd.append("_captcha","false");
+  fd.append("_honey","");
+  var c=new AbortController(); var t=setTimeout(function(){c.abort();},10000);
+  await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com",{method:"POST",body:fd,signal:c.signal,referrerPolicy:"origin"}).catch(function(){});
+  clearTimeout(t);
+  ok.style.display="block"; em.value=""; btn.textContent="Joined ✓"; btn.disabled=false;
 });
 </script>
 </body>
