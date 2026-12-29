@@ -66,8 +66,12 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .submit:hover,.submit:focus{opacity:.9;outline:3px solid var(--gold);outline-offset:2px}
 .submit:disabled{opacity:.6;cursor:default}
 
-.success{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--gold-bg);border-left:4px solid var(--gold);font-weight:600;color:var(--ink)}
+.success{display:none;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:28px 20px;margin-top:26px;text-align:left}
 .success.show{display:block}
+.success .check{width:52px;height:52px;border-radius:50%;background:var(--gold-bg);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;margin-bottom:14px}
+.success h2{font-size:1.7rem;margin-bottom:8px}
+.success p{margin:0;font-size:1rem;line-height:1.6}
+.success p + p{margin-top:8px;color:var(--muted);font-size:.95rem}
 .error{display:none;margin:10px 0;padding:10px 14px;border-radius:10px;background:#F9E3E3;color:#8F1F1F;font-weight:600}
 .error.show{display:block}
 .honey{position:absolute;left:-9999px;opacity:0;height:0;width:0}
@@ -144,7 +148,12 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="error" id="formError" role="alert"></div>
     <button type="button" class="submit" id="submitBtn">Submit my play</button>
-    <div class="success" id="success">Sent.</div>
+    <div class="success" id="successBox" role="status" aria-live="polite">
+    <div class="check" aria-hidden="true">♟️</div>
+    <h2>Your play was sent ♟️</h2>
+    <p>Every report helps show the pattern: same plays, different people.</p>
+    <p>When enough of us name the same play, it goes in the Playbook.</p>
+  </div>
   </section>
 
   <section class="card" aria-labelledby="how-h">
@@ -232,16 +241,25 @@ document.getElementById("submitBtn").addEventListener("click", async function(){
   try {
     var fd = new FormData();
     Object.keys(payload).forEach(function(k){ fd.append(k, payload[k]); });
-    await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
+    var res = await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
       method: "POST",
       body: fd,
       headers: { "Accept": "application/json" }
     });
-  } catch(e){}
+    var j = await res.json().catch(function(){ return {}; });
+    if (!res.ok || (j && (j.success === false || j.success === "false"))) throw new Error("send failed");
 
-  document.getElementById("success").classList.add("show");
+  document.getElementById("successBox").classList.add("show");
+  document.getElementById("successBox").scrollIntoView({behavior:"smooth", block:"start"});
   btn.textContent = "Sent ✓";
   btn.disabled = false;
+  } catch (err) {
+    var errBox = document.getElementById("formError");
+    errBox.textContent = "That didn't send. Please try again.";
+    errBox.classList.add("show");
+    btn.textContent = "Submit my play";
+    btn.disabled = false;
+  }
 });
 </script>
 </body>
