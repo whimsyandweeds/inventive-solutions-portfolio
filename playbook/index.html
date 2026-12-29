@@ -241,11 +241,16 @@ document.getElementById("submitBtn").addEventListener("click", async function(){
   try {
     var fd = new FormData();
     Object.keys(payload).forEach(function(k){ fd.append(k, payload[k]); });
+    var controller = new AbortController();
+    var timeout = setTimeout(function(){ controller.abort(); }, 10000);
     var res = await fetch("https://formsubmit.co/ajax/whimsyandweeds@gmail.com", {
       method: "POST",
       body: fd,
-      headers: { "Accept": "application/json" }
+      headers: { "Accept": "application/json" },
+      signal: controller.signal,
+      referrerPolicy: "origin"
     });
+    clearTimeout(timeout);
     var j = await res.json().catch(function(){ return {}; });
     if (!res.ok || (j && (j.success === false || j.success === "false"))) throw new Error("send failed");
 
